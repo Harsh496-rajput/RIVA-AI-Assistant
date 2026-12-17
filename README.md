@@ -6,7 +6,9 @@
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge) ![RIVA](https://img.shields.io/badge/RIVA-0.7.1-31B8AF?style=for-the-badge) [![Build](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml/badge.svg)](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml)
 
-[Download](#download) · [Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Source setup](#build-from-source)
+[![Download RIVA for Windows](https://img.shields.io/badge/Download-RIVA%20for%20Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases/download/v0.7.1-fixed/RIVA-Setup.exe)
+
+[Download details](#download) · [Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Source setup](#build-from-source)
 
 </div>
 
@@ -14,11 +16,15 @@ RIVA is a compact Windows desktop assistant for multilingual voice and text comm
 
 ## Download
 
-| OS | Installer | First launch |
-|---|---|---|
-| Windows x64 | [Windows release / build status](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases) | Run `RIVA-Setup.exe`, finish setup and open RIVA. |
+| Desktop | Download | First launch | Status |
+|---|---|---|---|
+| Windows x64 | [**Download RIVA-Setup.exe**](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases/download/v0.7.1-fixed/RIVA-Setup.exe) (399 MB) | Run the downloaded installer and open RIVA from the Start menu. | 0.7.1 Fixed — preview |
+| macOS | Not available | — | Not supported |
+| Linux | Not available | — | Not supported |
 
-The standalone installer for the original application is being built. [Follow Windows CI](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml). The direct download button will be added after the release asset is verified. The build is unsigned and remains a development preview. Keep Windows security protections enabled.
+The download is the standalone Windows installer for the full original RIVA 0.7.1 Fixed source, with local speech models included. No ZIP extraction is needed. Windows CI installation and startup checks passed. The installer is unsigned and remains a development preview; real microphones, cameras and signed-in desktop workflows require testing on your own PC. Keep Windows security protections enabled.
+
+[Release notes](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases/tag/v0.7.1-fixed) · [SHA-256 checksums](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases/download/v0.7.1-fixed/SHA256SUMS) · [Windows CI](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml)
 
 ## Quick start
 
