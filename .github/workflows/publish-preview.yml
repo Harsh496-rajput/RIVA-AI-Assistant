@@ -1,0 +1,27 @@
+name: Publish RIVA prototype preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve successful Windows build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50042703716 --name RIVA-Windows-x64-unsigned-preview --dir preview
+          test -f preview/RIVA-Setup.exe
+          sha256sum preview/RIVA-Setup.exe > preview/SHA256SUMS
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0-preview preview/RIVA-Setup.exe preview/SHA256SUMS --target 1eedefa150c97572dc4534347511b1bb542307a3 --prerelease --title "RIVA 0.1.0 — Windows prototype" --notes "Unsigned experimental typed-command prototype. Automated build passed; real Windows launch remains unverified. Not the original v0.7.1 voice assistant. Microphone recognition, Ollama and advanced automation are not included. Keep Windows security enabled."
