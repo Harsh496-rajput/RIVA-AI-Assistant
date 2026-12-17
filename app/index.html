@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RIVA</title><link rel="stylesheet" href="theme.css"></head>
+<body><main>
+<header>
+ <div id="orb" aria-label="Drag here to move RIVA">R</div>
+ <div id="brand">RIVA<span>DESKTOP</span></div>
+ <button id="mic" aria-label="Microphone" title="Turn on the mic"></button>
+ <button id="type" aria-label="Edit" title="Type or edit"></button>
+ <button id="pause" aria-label="Read aloud" title="Read aloud or pause speech"></button>
+ <button id="clear" aria-label="Clear" title="Clear draft and result"></button>
+ <button id="stop" aria-label="Stop" title="Stop • Ctrl Shift X"></button>
+ <button id="toggle" aria-label="Toggle panel" title="Open or collapse"></button>
+</header>
+<section>
+ <div id="strip"><span id="state">Mic off</span><span id="level">Hindi + English</span><button id="learn" title="Type the intended command, then remember the phrase locally" hidden>Remember</button><button id="check" data-q="Check my PC">Check my PC</button></div>
+ <div id="entry">
+  <div id="contactBox" hidden><label for="contact">To</label><input id="contact" autocomplete="off" placeholder="Exact WhatsApp name" maxlength="90"><button id="back" title="Return to commands">Exit</button></div>
+  <textarea id="draft" maxlength="1000" aria-label="Command or message" placeholder="Type a command or tap the mic…"></textarea>
+  <div id="tools"><button data-q="Open camera">Camera</button><button id="compose">Message</button><button data-q="Volume down" title="Lower volume">Vol −</button><button data-q="Volume up" title="Raise volume">Vol +</button><button id="run">Run ↵</button></div>
+ </div>
+ <div id="lens" hidden><video id="preview" playsinline muted autoplay></video><div><span>● LIVE</span><button id="snap">Take photo</button><button id="endCamera">Close</button></div></div>
+ <img id="liveFrame" hidden alt="Shared locally"><div id="out" role="status">Say “Open YouTube app” or “Volume down”. Leave a short gap between commands. Drag the R to move me.</div>
+ <div id="approval" class="row" hidden><button id="cancel">Cancel</button><button id="send">Send message</button></div>
+ <div class="row" id="settings"><label><input type="checkbox" id="auto" checked> Auto-run voice</label><label>Speech <input id="rate" type="range" min=".85" max="1.6" step=".05" value="1.15"><span id="speed">1.15×</span></label></div>
+ <footer><button data-q="Help">Commands</button><button id="ai">AI</button><button id="share">Share screen</button><label><input type="checkbox" id="wake"> Hey RIVA</label><button id="quit">Quit</button></footer>
+</section>
+<dialog id="setup">
+<h3>Welcome to RIVA · 0.7.1</h3>
+<button id="basic">Start without account · AI off</button>
+<div class="row"><button id="testMic">Test mic</button><button id="testSpeaker">Test speaker</button><button id="skip">Skip setup</button></div>
+<small id="soundCheck" role="status">Mic off · Tests do not save audio.</small>
+<p>Core commands work without an account.</p>
+<button id="local">Ollama · Free local AI</button>
+<p>No per-request fee. Click above to review setup. Downloads start only with permission. Allow several GB if installation is needed.</p>
+<button id="ollama">Official site · manual setup</button>
+<hr>
+<label>API provider <select id="provider"><option value="router">OpenRouter Free</option><option value="gemini">Google Gemini</option><option value="custom">OpenAI-compatible</option></select></label>
+<p id="terms">Free router with usage limits. Approval required per request.</p>
+<input hidden id="endpoint" aria-label="Provider endpoint" placeholder="https://example.org/v1/chat/completions">
+<input hidden id="model" aria-label="Model ID" placeholder="Model ID from your account">
+<input id="token" aria-label="Provider API key" placeholder="Your key · this session only" type="password" autocomplete="off">
+<div class="row"><button id="router">Get a key</button><button id="cloud">Use my cloud key</button><button id="done">Close</button></div>
+</dialog></main>
+<script src="gate.js"></script><script src="ui.js"></script><script src="camera.js"></script></body></html>

@@ -1,1 +1,0 @@
-const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('riva',{command:text=>ipcRenderer.invoke('command',text)});

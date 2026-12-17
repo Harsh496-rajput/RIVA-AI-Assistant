@@ -1,153 +1,115 @@
+<div align="center">
+
 # RIVA AI Assistant
 
-<p align="center">
-  <strong>RIVA — Your desktop, one command away.</strong><br>
-  An experimental Windows desktop command assistant built with Electron.
-</p>
+**Control your Windows desktop with your voice.**
 
-<p align="center">
-  <a href="https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml"><img alt="Windows build" src="https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml/badge.svg"></a>
-  <img alt="Project" src="https://img.shields.io/badge/status-early%20prototype-orange">
-  <img alt="Windows" src="https://img.shields.io/badge/Windows-x64-0078D6">
-  <img alt="Electron" src="https://img.shields.io/badge/Electron-desktop-47848F">
-</p>
+![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge) ![RIVA](https://img.shields.io/badge/RIVA-0.7.1-31B8AF?style=for-the-badge) [![Build](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml/badge.svg)](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml)
 
-**[Download](#download)** · **[Quick start](#quick-start)** · **[Architecture](#architecture)** · **[Features](#features)** · **[Troubleshooting](#troubleshooting)** · **[Contributing](CONTRIBUTING.md)**
+[Download](#download) · [Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Source setup](#build-from-source)
 
-> [!IMPORTANT]
-> The source currently in `rebuild/` is a **new minimal prototype**, not the recovered full RIVA 0.7.1 application. Typed-command routing is implemented. Microphone recognition, Ollama, full computer control and verified real-world automation **are not implemented in this rebuild**. No downloadable installer is published as of now.
+</div>
+
+RIVA is a compact Windows desktop assistant for multilingual voice and text commands. It combines local speech recognition, native Windows actions, browser automation, code generation and optional AI providers. This repository contains the full recovered **RIVA 0.7.1 Fixed** application source.
 
 ## Download
 
-The project is preparing Windows builds through GitHub Actions. **The installer link will work only after a successful release with a published `RIVA-Setup.exe` asset.** Do not download an unrelated build that merely shares the RIVA name.
+| OS | Installer | First launch |
+|---|---|---|
+| Windows x64 | [Windows release / build status](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases) | Run `RIVA-Setup.exe`, finish setup and open RIVA. |
 
-| Desktop | Download | First launch | Status |
-|:--|:--|:--|:--|
-| **Windows · x64** | **[Latest published release](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases/latest)** | Download a setup `.exe` when one is available; run Setup and open RIVA from Start menu. | **No release published yet** |
-| macOS | Not available | — | Not supported |
-| Linux | Not available | — | Not supported |
-
-**[Browse all releases](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases)** · **[Build from source](#build-from-source)** · **[Windows CI](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml)**
+The standalone installer for the original application is being built. [Follow Windows CI](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml). The direct download button will be added after the release asset is verified. The build is unsigned and remains a development preview. Keep Windows security protections enabled.
 
 ## Quick start
 
-The current prototype accepts **typed commands**. It supports these exact command examples:
+1. Launch RIVA from the Start menu after setup. The compact bar can be moved by dragging its R icon.
+2. Choose **Start without account** for built-in commands, or select an optional AI provider.
+3. Check the microphone and speaker. Enable the mic and leave a short pause after your command.
+4. Click the panel toggle to expand or collapse the assistant. Use **Stop** or `Ctrl + Shift + X` to cancel work.
+5. Use `Ctrl + Shift + Space` to show or hide the panel.
 
-| English | Hinglish / Hindi | Action |
-|---|---|---|
-| `open chrome` | `chrome kholo` / `क्रोम खोलो` | Requests Chrome launch |
-| `open calculator` | `calculator kholo` / `कैलकुलेटर खोलो` | Requests Calculator launch |
-| `open notepad` | `notepad kholo` / `नोटपैड खोलो` | Requests Notepad launch |
-| `open github` | `github kholo` / `गिटहब खोलो` | Opens GitHub in default browser |
-| `open youtube` | `youtube kholo` / `यूट्यूब खोलो` | Opens YouTube in default browser |
-
-The **Speak result** button can speak the feedback using the system's speech-synthesis engine. The UI does not listen to microphone input yet. Unknown commands are rejected instead of executed as arbitrary shell commands.
+| AI mode | Setup |
+|---|---|
+| Built-in commands | No account or key. Local Whisper speech recognition is included. |
+| Ollama | Local model with no per-request fee. Confirm setup before installation and model download. |
+| Cloud AI | OpenRouter, Gemini or compatible HTTPS endpoint with your own credentials; charges and quotas may apply. |
 
 ## Features
 
-| Capability | Current rebuild |
+- Continuous Hindi and English speech input, common Hinglish commands and spoken replies.
+- Compact movable desktop bar and visible cursor actions.
+- Launch supported apps, open regular Chrome, select tabs, adjust volume and control media.
+- Camera capture, local screen-sharing preview and visible text OCR with approval.
+- WhatsApp drafts with a separate send confirmation.
+- VS Code assistance, Python projects, generated storefronts and portfolios, and optional AI coding suggestions.
+- Local profile and reusable routines. Credentials are supplied by each user.
+
+The source implements these capabilities, but live recognition, app compatibility and real-world success vary by device and environment. A successful automated test does not guarantee every desktop command works.
+
+## Commands
+
+| English | Hindi / Hinglish |
 |---|---|
-| Electron desktop UI | Implemented in source |
-| Allowlisted English/Hinglish/Hindi typed commands | Implemented in source |
-| Open websites | Implemented in source |
-| Windows app launch | Written, Windows validation pending |
-| Text-to-speech feedback | Implemented in renderer, runtime validation pending |
-| Voice-to-text / wake word | Planned |
-| Ollama or cloud model | Planned |
-| Chrome existing-profile automation | Planned |
-| Screen perception / cursor / keyboard actions | Planned |
-| WhatsApp message confirmation | Planned |
-| VS Code coding agent | Planned |
+| Open Chrome | Chrome kholo |
+| Open GitHub | GitHub kholo |
+| Play Ilahi on YouTube | YouTube par Ilahi chalao |
+| Volume down | Volume kam karo |
+| Open camera | Camera kholo |
+| Click picture | Photo lo |
+| Close camera | Camera band karo |
+| Open VS Code | VS Code kholo |
+| Make a 3D website for my shop | Mere shop ke liye 3D website banao |
+| Stop listening | Sunna band karo |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  A[User types a command] --> B[Electron renderer]
-  B -->|IPC through restricted preload| C[Electron main process]
-  C --> D{Allowlisted command?}
-  D -->|No| E[Reject command]
-  D -->|Website| F[Open external HTTPS URL]
-  D -->|Windows app| G[Request launch via Windows Explorer]
-  F --> H[Result message]
-  G --> H
-  E --> H
-  H --> I[Optional spoken feedback]
-```
-
-**Planned voice/AI architecture (not yet implemented):**
-
-```mermaid
-flowchart LR
-  A[Mic with permission] --> B[Speech recognition]
-  B --> C[Intent understanding]
-  C --> D[Policy and confirmations]
-  D --> E[Desktop executor]
-  E --> F[Result verification]
-  F --> G[Visible and spoken response]
+  A["Microphone"] --> B["Local Whisper transcription"]
+  B --> C["Command parser"]
+  T["Typed input"] --> C
+  C --> D{"Request type"}
+  D -->|Built-in| E["Supported action"]
+  D -->|AI| F{"Provider"}
+  F -->|Ollama| G["Local model"]
+  F -->|Cloud| H["Consent and provider request"]
+  H --> I["Review response or plan"]
+  G --> I
+  I --> E
+  E --> J{"Permission required?"}
+  J -->|Approved or routine| K["Windows bridge or browser"]
+  J -->|Declined| L["Cancel"]
+  K --> M["Text and speech feedback"]
 ```
 
 ## Build from source
 
-Requires Windows x64, Node.js, npm and an internet connection to install dependencies.
+Use Windows x64, Node.js 22 and the .NET Framework 4.8 development tools. A first build downloads the model weights and verifies their SHA-256 hashes.
 
 ```powershell
 git clone https://github.com/Harsh496-rajput/RIVA-AI-Assistant.git
-cd RIVA-AI-Assistant\rebuild
-npm install
+cd RIVA-AI-Assistant\app
+npm ci
 npm test
 npm start
 ```
 
-To attempt a Windows setup installer locally:
+For the standalone installer, install Inno Setup 6 and run `./installer/build.ps1` from the repository root. The output is `release/RIVA-Setup.exe`. [Detailed original guide](app/README.md) · [Testing](docs/TESTING.md) · [Security](SECURITY.md)
 
-```powershell
-npm run dist
-```
+## Project layout
 
-The output is expected under `rebuild/dist/`. An installer built without a trusted signing certificate may show a security warning. **Do not disable Microsoft Defender or Windows security protections.** Review the source before running any early preview.
+| Path | Purpose |
+|---|---|
+| `app/main.cjs` | Electron main process and command execution |
+| `app/ui.js`, `app/index.html`, `app/theme.css` | Desktop interface |
+| `app/voice.cjs`, `app/decode.cjs` | Local speech recognition |
+| `app/commands.cjs`, `app/parse.cjs` | Multilingual command interpretation |
+| `app/native/` | Windows C# bridge |
+| `app/ollama.cjs`, `app/provider.cjs` | Optional AI connections |
+| `app/scripts/` | Native build and verified speech model preparation |
+| `installer/` | Windows setup executable build |
+| `.github/workflows/` | Automated tests, packaging and release |
 
-### Windows CI
+## Privacy and contributing
 
-The `windows-build.yml` workflow runs on a Windows GitHub-hosted runner to install dependencies, run tests, build an unsigned NSIS setup executable, and upload it as a workflow artifact. This **is not the same as a published GitHub Release**. A release asset and its direct `.exe` download link require successful validation and an explicit release publishing step.
-
-## Troubleshooting
-
-**JavaScript error: Cannot find module `playwright-core`** — This was reported for an earlier portable build. The present minimal rebuild does **not** use Playwright. Do not confuse the two builds.
-
-**Windows app does not launch** — Confirm Windows, installed app availability, and check application error output. Launch functionality is not yet validated on real Windows devices.
-
-**Hindi voice not recognized** — Voice input does not yet exist in this rebuild; type one of the supported commands.
-
-**Need a working installer?** — Check the [Actions](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions) build status and [Releases](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases). No direct installer is promised until a build is validated and published.
-
-## Project structure
-
-```text
-RIVA-AI-Assistant/
-├── rebuild/
-│   ├── main.cjs             # Electron application lifecycle and action execution
-│   ├── preload.cjs          # Restricted IPC interface
-│   ├── router.cjs           # Allowlists and language command mapping
-│   ├── router.test.cjs      # Command routing tests
-│   ├── index.html           # Desktop UI
-│   ├── renderer.js          # UI interaction
-│   ├── style.css
-│   └── package.json
-├── .github/workflows/        # Windows build automation
-├── docs/                     # Test notes and feature roadmap
-├── CONTRIBUTING.md
-└── README.md
-```
-
-## Privacy and security
-
-RIVA does not need your passwords to use basic typed commands. Don't commit secrets, tokens, API keys, local transcripts, or credentials. Sensitive features such as screen viewing, unattended clicks or messaging are **not present in this early prototype**. See [SECURITY.md](SECURITY.md).
-
-## Roadmap and community
-
-See [ROADMAP.md](ROADMAP.md). Bug reports and ideas are welcome in [Issues](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/issues). If this project interests you, consider **starring** or **watching** it for updates—stars and watches must come from genuine users.
-
----
-
-<sub>Independent RIVA project. Layout inspired by the clarity of public open-source desktop agent READMEs; this project does not claim their feature set or support.</sub>
+Your API key is session-only; no real key or personal information is bundled. Microphone and camera use need permission, cloud requests need approval, and sending a message requires confirmation. Review the [security notes](SECURITY.md) and [contributing guide](CONTRIBUTING.md). [Report bugs or request a feature](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/issues). Star or watch the repository if you find it useful.

@@ -1,40 +1,65 @@
-name: Windows build
+name: RIVA 0.7.1 Windows installer
 on:
   push:
     branches: [main]
     paths:
-      - 'rebuild/**'
-      - '.github/workflows/windows-build.yml'
-  pull_request:
-    paths:
-      - 'rebuild/**'
+      - 'app/**'
+      - 'installer/**'
       - '.github/workflows/windows-build.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
+concurrency:
+  group: riva-windows-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
-    runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: rebuild
+    runs-on: windows-2025
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Test
-        run: npm test
-      - name: Package Windows NSIS installer
-        run: npm run dist
-      - name: Upload unsigned preview installer
-        uses: actions/upload-artifact@v4
+          architecture: x64
+      - name: Build, verify and test-install original RIVA
+        shell: pwsh
+        run: ./installer/build.ps1
+      - uses: actions/upload-artifact@v4
         with:
-          name: RIVA-Windows-x64-unsigned-preview
-          path: rebuild/dist/*.exe
+          name: RIVA-0.7.1-Windows-x64
+          path: |
+            release/RIVA-Setup.exe
+            release/SHA256SUMS
           if-no-files-found: error
-          retention-days: 14
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: RIVA-0.7.1-Windows-x64
+          path: release
+      - name: Publish full original RIVA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release
+          sha256sum -c SHA256SUMS
+          cd ..
+          tag=v0.7.1-fixed
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" release/RIVA-Setup.exe release/SHA256SUMS --clobber
+          else
+            gh release create "$tag" release/RIVA-Setup.exe release/SHA256SUMS --target "$GITHUB_SHA" --prerelease --title "RIVA 0.7.1 Fixed — Windows x64" --notes "Full RIVA 0.7.1 recovered from the original Fixed portable package. Includes multilingual local Whisper speech recognition, desktop automation, Playwright, optional Ollama and cloud AI. Installer and automated checks completed on Windows CI. This is an unsigned preview; real microphones, cameras, accounts and individual PC workflows are still unverified. Keep Windows security enabled."
+          fi
+          gh release view "$tag" --json assets --jq '.assets[] | .name' | grep -Fx RIVA-Setup.exe
+          if gh release view v0.1.0-preview >/dev/null 2>&1; then
+            gh release delete v0.1.0-preview --yes
+          fi

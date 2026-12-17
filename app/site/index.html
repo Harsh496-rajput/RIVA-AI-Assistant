@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>{{brand}} — {{section}}</title><link rel="stylesheet" href="styles.css"></head>
+<body class="{{theme}}">
+<header><a class="wordmark" href="#home"><span></span>{{brand}}</a><nav><a href="#work">{{section}}</a><a href="#contact">Contact</a><button id="theme" aria-label="Toggle light or dark theme" title="Change theme">◐</button></nav></header>
+<main id="home">
+ <section class="hero">
+  <div><p class="label">{{tag}}</p><h1>{{title}}</h1><p class="lead">{{intro}}</p><a class="action" href="#work">Explore {{section}} <span>↓</span></a></div>
+  <div class="scene" aria-hidden="true"><div class="ring"></div><div class="planet"></div><div class="dot"></div></div>
+ </section>
+ <section id="work"><div class="bar"><h2>{{section}}</h2><span>01 – 03</span></div><div class="grid">{{cards}}</div></section>
+ <section id="contact"><h2>{{cta}}</h2><a class="action" href="mailto:{{email}}">{{email}} <span>↗</span></a></section>
+</main><footer>© <span id="year"></span> {{brand}}<a href="#home">Back to top ↑</a></footer>
+<script src="app.js"></script></body></html>

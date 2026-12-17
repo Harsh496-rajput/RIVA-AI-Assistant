@@ -1,8 +1,7 @@
 node_modules/
-**/node_modules/
 dist/
-**/dist/
-build/
+stage/
+release/
 .env
 .env.*
 !.env.example
@@ -10,3 +9,5 @@ build/
 coverage/
 .DS_Store
 Thumbs.db
+app/models/onnx-community/
+app/native/RivaBridge.exe

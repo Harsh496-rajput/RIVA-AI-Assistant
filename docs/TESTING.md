@@ -1,19 +1,15 @@
-# Verification — v0.7.1
+# Verification — full RIVA 0.7.1 Fixed
 
-The recorded Node test run passed 248 tests with zero failures. Tests included simulated Electron, Windows, Chrome, AI provider and setup calls. Bundled Whisper assets matched the source SHA-256 manifest.
+The full application source was recovered from the supplied Windows Fixed portable ZIP. On the development host, `npm test` completed with **249 passing tests, zero failures**, including the missing Playwright regression case. All seven Whisper model files in the supplied ZIP matched the SHA-256 manifest. The source was inspected for hardcoded user identity and obvious API keys.
 
-The Chromium integration suite could not start because the browser executable was absent. Real Windows execution, installer trust, model download, microphone, camera, Chrome sessions, cursor, PowerShell UI automation, VS Code, Ollama responses and playback remain unverified. These results precede the subsequent packaging repair.
+The older 248-test report in `app/TESTS.md` predates the startup repair. The Windows workflow installs locked dependencies, compiles the native bridge, validates the models, builds an unsigned setup executable, test-installs it, checks installed files and checks that the installed app process survives startup. Consult the actual CI run for results. This does not establish real microphone, camera, browser account, volume, app and AI model compatibility.
 
-## Windows acceptance checklist
+## Manual acceptance checks
 
-- Launch the extracted application without a missing dependency error.
-- Check microphone and speaker; test continuous Hindi and English commands.
-- Verify the existing Chrome profile and explicit app selection.
-- Test volume, tabs, undo/redo and cursor on a disposable document.
-- Verify camera capture and release.
-- Review a WhatsApp draft and cancel without sending.
-- Generate and preview a sample website and Python project.
-- Check screen-sharing consent and stop controls.
-- Test optional Ollama and cloud setup only with consent.
-
-Do not describe this build as fully validated until these checks pass.
+- Verify the app opens and the panel moves.
+- Test multiple English, Hindi and Hinglish voice commands without pausing listening.
+- Try Chrome with your signed-in profile, opening/closing apps, video playback and volume.
+- Open and close camera; verify screen share is stopped on request.
+- Review and cancel a WhatsApp draft before trying an actual send.
+- Create a sample Python project and website, and check the generated files.
+- Connect local AI or a cloud provider only with your permission.

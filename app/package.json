@@ -1,0 +1,20 @@
+{
+  "name": "riva-desktop",
+  "version": "0.7.1",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests.cjs device-test.cjs dispatch-test.cjs upgrade-test.cjs",
+    "models": "node scripts/models.cjs",
+    "prestart": "node scripts/prepare.cjs",
+    "test:browser": "node browser-test.cjs && node workflow-test.cjs && node whatsapp-test.cjs && node panel-test.cjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.2",
+    "playwright-core": "^1.55.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}
