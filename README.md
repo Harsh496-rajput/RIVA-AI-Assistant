@@ -14,6 +14,8 @@
 
 RIVA is a compact Windows desktop assistant for multilingual voice and text commands. It combines local speech recognition, native Windows actions, browser automation, code generation and optional AI providers. This repository contains the full recovered **RIVA 0.7.1 Fixed** application source.
 
+https://github.com/user-attachments/assets/dcaa0869-0211-4932-8e94-eb3a4403f266
+
 ## Download
 
 | Desktop | Download | First launch | Status |
