@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/dcaa0869-0211-4932-8e94-eb3a4403f266
+
 <div align="center">
 
 # RIVA AI Assistant
