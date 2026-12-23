@@ -1,8 +1,8 @@
 [Setup]
 AppId=RIVA.Desktop
 AppName=RIVA
-AppVersion=0.7.1
-AppVerName=RIVA 0.7.1
+AppVersion=0.7.2
+AppVerName=RIVA 0.7.2
 DefaultDirName={localappdata}\Programs\RIVA-Desktop
 DefaultGroupName=RIVA
 DisableProgramGroupPage=yes

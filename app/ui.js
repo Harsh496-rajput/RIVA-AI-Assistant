@@ -61,7 +61,7 @@ function approval(on){$('approval').hidden=!on;document.body.classList.toggle('c
 function status(s){$('out').textContent=s||'';$('out').scrollTop=0}
 $('cancel').onclick=cancelDraft
 $('stop').onclick=()=>{halt();api.call('stop')}
-$('clear').onclick=()=>{cancelDraft();status('')}
+$('clear').onclick=()=>{halt();api.call('clearSession');status('')}
 $('quit').onclick=()=>api.call('quit')
 $('send').onclick=()=>{
  if($('approval').hidden)return
@@ -207,6 +207,7 @@ api.listen(s=>{
  if(s.learned)$('learn').hidden=true
  if(s.collapse)return openPanel(false)
  if(s.toggle)return openPanel(!opened)
+ if(s.cleared){halt();status('');$('liveFrame').removeAttribute('src');$('liveFrame').hidden=true}
  if(s.stop)halt()
  if(s.quiet)speechSynthesis.cancel()
  if(s.camera){

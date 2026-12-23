@@ -4,7 +4,7 @@
 
 **Control your Windows desktop with your voice.**
 
-![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge) ![RIVA](https://img.shields.io/badge/RIVA-0.7.1-31B8AF?style=for-the-badge) [![Build](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml/badge.svg)](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml)
+![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge) ![RIVA](https://img.shields.io/badge/RIVA-0.7.2-31B8AF?style=for-the-badge) [![Build](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml/badge.svg)](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/actions/workflows/windows-build.yml)
 
 [![Download RIVA for Windows](https://img.shields.io/badge/Download-RIVA%20for%20Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/Harsh496-rajput/RIVA-AI-Assistant/releases/download/v0.7.1-fixed/RIVA-Setup.exe)
 
@@ -17,6 +17,8 @@ RIVA is a compact Windows desktop assistant for multilingual voice and text comm
 https://github.com/user-attachments/assets/dcaa0869-0211-4932-8e94-eb3a4403f266
 
 ## Download
+
+The 0.7.2 privacy update is built by Windows CI. The previous installer below remains available until the new release passes its build and installation checks.
 
 | Desktop | Download | First launch | Status |
 |---|---|---|---|

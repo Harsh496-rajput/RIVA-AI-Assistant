@@ -5,7 +5,7 @@ test('compact UI wiring with simulated desktop and DOM',()=>{
  const node=id=>nodes[id]??={value:'',hidden:true,classList:{toggle(){},add(){},remove(){}},click(){this.onclick()},focus(){}}
  const bridge={call:(...args)=>calls.push(args),listen:cb=>bridge.update=cb}
  const dom={body:node('body'),getElementById:node,querySelectorAll:()=>[]}
- require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname+'/ui.js','utf8'),{document:dom,window:{riva:bridge},speechSynthesis:{getVoices(){return []},cancel(){}}})
+ require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname+'/ui.js','utf8'),{clearTimeout,setTimeout,document:dom,window:{riva:bridge},speechSynthesis:{getVoices(){return []},cancel(){}}})
  node('type').click();assert.deepEqual(calls.at(-1),['resize',true])
  node('auto').checked=true
  bridge.update({text:'ready',transcript:'GitHub kholo'})
@@ -15,7 +15,8 @@ test('compact UI wiring with simulated desktop and DOM',()=>{
  assert.ok(!calls.some(c=>c[0]==='send'))
  node('cancel').click();assert.equal(calls.at(-1)[0],'cancel')
  node('toggle').click();assert.deepEqual(calls.at(-1),['resize',false])
- node('clear').click();assert.equal(node('draft').value,'')
+ node('draft').value='private draft';
+ node('clear').click();assert.equal(node('draft').value,'');assert.equal(calls.at(-1)[0],'clearSession')
 })
 for(const [s,expected] of [['screen padho',['screen']],['खबर सुनाओ',['news']],['open downloads',['folder','downloads']],['Search Python tutorials',['search','Python tutorials']],['ask How are you?',['ask','How are you?']],['open paint',['app','paint']],['what time is it?',['time']],['delete downloads',['unknown']],['send my screen',['unknown']],['WhatsApp Anu ko message karo hi',['draft','Anu','hi']]])test(s,()=>assert.deepEqual(parse(s),expected))
 for(const [s,a] of [

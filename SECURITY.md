@@ -1,3 +1,5 @@
 # Security notes
 
 RIVA controls supported actions through Electron IPC, a Windows bridge, and browser automation. The microphone starts off. Use the stop button or Ctrl+Shift+X to stop work. Review sensitive actions, inspect the recipient before sending, and review code before allowing execution. Keep Windows protections enabled. Do not send confidential information to cloud providers. The project is an unsigned experimental release and has not received an independent security audit. Report security problems privately to the repository maintainer. Do not include secrets or user data in bug reports.
+
+The Clear button stops listening and current work, clears the draft/result, and resets the in-memory AI conversation and screen diagnostic. It does not delete photos, screenshots, generated files, saved preferences or voice corrections. Use ‘Forget my profile’ / ‘Forget voice corrections’ for those preferences, and delete exported files yourself. Cloud data already sent cannot be recalled by clearing the session. Provider keys remain in memory for the session; select Core commands or quit to discard them.

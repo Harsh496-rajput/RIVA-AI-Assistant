@@ -10,7 +10,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
 let win,ctx,page,job=0,pending,worker,recording=false,busy=false
 const say=(text,extra={})=>{if(win&&!win.isDestroyed())win.webContents.send('status',{text,...extra})}
 const check=id=>{if(id!==job)throw Error('Stopped')}
-function stop(){conversation=[];waitingForAI=false;briefPending=null;sharing?.end(say);lastDiagnostic="";cameraEnabled=false;volumeEpoch++;if(timer)clearTimeout(timer);nativeTask?.abort();job++; pending=null;busy=false;worker?.kill();worker=null;recording=false;say('Stopped',{stop:true})}
+function stop(){heardForFix=null;conversation=[];waitingForAI=false;briefPending=null;sharing?.end(say);lastDiagnostic="";cameraEnabled=false;volumeEpoch++;if(timer)clearTimeout(timer);nativeTask?.abort();job++; pending=null;busy=false;worker?.kill();worker=null;recording=false;say('Stopped',{stop:true})}
 function place(w,h,x,y){
  const a=screen.getDisplayNearestPoint({x:Math.round(x),y:Math.round(y)}).workArea
  win.setBounds({width:w,height:h,x:Math.round(Math.max(a.x,Math.min(x,a.x+a.width-w))),y:Math.round(Math.max(a.y,Math.min(y,a.y+a.height-h)))})
@@ -583,6 +583,7 @@ function transcribe(data){
 }
 ipcMain.handle('do',async(e,cmd,arg)=>{
  if(e.sender!==win.webContents)return
+ if(cmd==='clearSession'){stop();say('',{cleared:true});return true}
  if(cmd==='settingsLink'&&['ollama','router','gemini'].includes(arg)){
   return require('electron').shell.openExternal(arg==='ollama'?'https://ollama.com/download/windows':arg==='gemini'?'https://aistudio.google.com/apikey':'https://openrouter.ai/settings/keys')
  }

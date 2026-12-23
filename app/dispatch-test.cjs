@@ -31,9 +31,9 @@ function setup(t){
   'playwright-core':{chromium:{launchPersistentContext:async(_,opts)=>{state.browsers.push(opts.channel);throw Error('Test stops before network')}}}
  }
  const source=fs.readFileSync(path.join(__dirname,'main.cjs'),'utf8')
- vm.runInNewContext(source+'\nwin=window',{require:k=>modules[k]||require(k),window,URL,process:{platform:'test'},setTimeout,clearTimeout,AbortController,__dirname,screen:null})
+ vm.runInNewContext(source+'\nwin=window; window.seed=()=>{conversation=[{content: "private"}];lastDiagnostic="private screen";heardForFix="private voice";nativeTask=new AbortController();window.task=nativeTask.signal};window.snapshot=()=>({messages:conversation.length,diagnostic:lastDiagnostic,heard:heardForFix})',{require:k=>modules[k]||require(k),window,URL,process:{platform:'test'},setTimeout,clearTimeout,AbortController,__dirname,screen:null})
  const call=(cmd,arg)=>handler({sender:window.webContents},cmd,arg)
- return {state,call,run:q=>call('run',q),last:()=>state.events.at(-1)}
+ return {state,window,call,run:q=>call('run',q),last:()=>state.events.at(-1)}
 }
 test('Explicit YouTube app never redirects to a browser',async t=>{
  const {state,run,last}=setup(t)
@@ -126,3 +126,13 @@ test('Missing Playwright only blocks managed browser actions', async () => {
  await assert.rejects(context.browser('about:blank',0),/Browser automation unavailable/)
  assert.equal(loads,1)
 })
+
+test('Clear resets main-process private state and aborts work',async t=>{
+ const {window,call,last}=setup(t);window.seed();
+ await call('clearSession');
+ assert.equal(window.snapshot().messages,0);
+ assert.equal(window.snapshot().diagnostic,'');
+ assert.equal(window.snapshot().heard,null);
+ assert.equal(window.task.aborted,true);
+ assert.equal(last().cleared,true);
+});
